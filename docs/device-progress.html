@@ -35,4 +35,28 @@
 <li><strong>Measure turning and vertical detection limits.</strong> Record the reliable turning range and test a target at several measured heights and distances, noting where detection stops.</li>
 <li><strong>Update the setup record.</strong> Label the components and connections so the photos can support a reproducible setup guide.</li></ol>
 <div class="note">I used AI to help organize this journal entry. The progress and observations described here come from our project work and my notes.</div></section>
+
+<section class="section" id="scanning-progress" style="border-top:3px solid var(--accent);padding-top:45px;margin-top:65px">
+<p class="label">Progress update · November 29, 2026</p>
+<h2>From sensor readings to a visible scan</h2>
+<p>Since our previous documentation, we have progressed from testing the sensor and motor assembly to visualizing the data it collects. The three videos below show the sequence: receiving readings, plotting our first points in software created by AI, and capturing the outline of a box’s corner.</p>
+<h3>1. Receiving readings — BIN</h3>
+<p>BIN shows the sensor successfully providing readings. This gives us the starting point for scanning: the device is producing data that we can use, rather than only moving its motors. The video records the connected device and the computer output during our test.</p>
+<figure class="video"><video controls playsinline preload="metadata" poster="device-bin-poster.jpg" aria-label="BIN: Sensor successfully providing readings"><source src="device-bin.mp4" type="video/mp4"></video><figcaption><strong>BIN.</strong> The sensor providing readings during our test. <a href="device-bin.mp4">Open video</a>.</figcaption></figure>
+<h3>2. Plotting our first points — BING</h3>
+<p>BING shows our first successful plotting of sensor points in software created by AI. The software allows us to visualize the points and readings instead of only looking at numerical output. This was a new stage in the project because we could begin seeing how the collected data relates to the objects around the sensor.</p>
+<figure class="video"><video controls playsinline preload="metadata" poster="device-bing-poster.jpg" aria-label="BING: First successful plotting of sensor points"><source src="device-bing.mp4" type="video/mp4"></video><figcaption><strong>BING.</strong> Our first plotted points in the AI-created visualization software. <a href="device-bing.mp4">Open video</a>.</figcaption></figure>
+<h3>3. Visualizing the box’s corner — BINGO</h3>
+<p>BINGO shows the sensor plotting the edge and contour of the box. The visualization forms a corner corresponding to the box’s approximately 90-degree angle. This is a more meaningful result than isolated points because we can connect the pattern on the screen to a recognizable feature of the physical object.</p>
+<p>The video documents our successful corner visualization; we have not yet measured its accuracy or confirmed that the same result can be repeated across a wider scanning range.</p>
+<figure class="video"><video controls playsinline preload="metadata" poster="device-bingo-poster.jpg" aria-label="BINGO: Visualizing the box edge and corner"><source src="device-bingo.mp4" type="video/mp4"></video><figcaption><strong>BINGO.</strong> Scanning the box’s edge and visualizing its approximately 90-degree corner. <a href="device-bingo.mp4">Open video</a>.</figcaption></figure>
+<h3>What this progress means</h3>
+<p>The main change since the earlier entry is that we can now connect sensor readings to a visual representation of an object. The AI-created software helped us display the data, while our physical tests gave us a way to compare the visualization with the real box. This also makes our remaining problems clearer: producing a recognizable scan does not yet mean the device can scan reliably without falling or cover the range we want.</p>
+<div class="note"><p>I still have not acquired the code for the device. I plan to ask my teammates, Kaydon and Ryan, for it after Thanksgiving break so I can document how the device works and better understand how its readings become plotted points.</p></div>
+<h3>Our next goals</h3>
+<ol>
+<li><strong>Find a way for the sensor to scan without falling.</strong> We need to improve the stability of the setup during movement. Our next test should check whether the device can complete a scan without being held or tipping over, and record which setup changes help.</li>
+<li><strong>Improve the currently limited scanning range.</strong> We want to record the area the sensor can scan now, identify where it stops producing useful points, and compare later changes against that starting point. We should test one change at a time so we can tell whether it actually improves coverage.</li>
+</ol>
+</section>
 <footer><p>Leo Fan · Innovator Journal</p><a href="index.html">← Back to my journal</a></footer></main></body></html>

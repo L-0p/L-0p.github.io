@@ -36,6 +36,7 @@
 <li><strong>Update the setup record.</strong> Label the components and connections so the photos can support a reproducible setup guide.</li></ol>
 <div class="note">I used AI to help organize this journal entry. The progress and observations described here come from our project work and my notes.</div></section>
 
+
 <section class="section" id="scanning-progress" style="border-top:3px solid var(--accent);padding-top:45px;margin-top:65px">
 <p class="label">Progress update</p>
 <h2>From sensor readings to a visible scan</h2>
@@ -59,4 +60,33 @@
 <li><strong>Improve the currently limited scanning range.</strong> The AI-created software uses color-coded points to show relative distance: red points are very close to the scanner, while blue points are farther away. We want to use this visualization while testing objects at different measured distances to find the limits of our current scanning range. After each change, we will repeat the same test to check whether the sensor can detect objects across a wider range.</li>
 </ol>
 </section>
+
+<section class="section" id="scanner-troubleshooting" style="border-top:3px solid var(--accent);padding-top:45px;margin-top:65px">
+<p class="label">Progress update</p>
+<h2>Investigating jumbled points and unstable readings</h2>
+<h3>Recovering the technical information</h3>
+<p>Since my earlier entry, I received a 3D Scanner Handoff document and shared it with AI to find out which missing details it contained. It pointed us to <a href="https://github.com/kfidak13/RLK">the scanner code repository</a> and <a href="https://kfidak13.github.io/RLK/">the 3D visualization software</a>. We now have a source of code and setup information to investigate, although I still need to confirm with Kaydon and Ryan that the version we review matches what is installed on our device.</p>
+<p>The handoff identifies an Arduino Uno with a CNC Shield V3, A4988 motor drivers, two NEMA 17 stepper motors, and a Sharp GP2Y0A21YK0F infrared distance sensor. It describes the sensor signal on A3, X motor step/direction on D2/D5, Y on D3/D6, and motor enable on D8. It also distinguishes the 12 V motor supply from the sensor and Arduino power supplied through USB. These details give us a reference to check against the actual wiring; they are not yet my own verified wiring diagram.</p>
+<h3>What we observed</h3>
+<p>I shared a photo of a water-bottle scan because the points looked jumbled and did not resemble a bottle to me. The bottle was about 13 cm from the sensor. The photo also showed a last reading of 0.045 V marked out of range. That was evidence of one invalid reading, not proof that every reading was bad or that one particular component was responsible.</p>
+<p>In our more recent troubleshooting, we are using a box, and the system has reported unstable readings. I clarified the change of object when AI continued giving bottle-specific advice. Our earlier box-corner visualization was encouraging, but it does not establish that all later scans will be accurate. We have not yet confirmed the cause of the unstable readings or documented a successful repair.</p>
+<h3>How I used AI to investigate</h3>
+<p>I asked AI to inspect the scan and code, explain the assumed vertical angle, and tell me whether calibration could be automated. I then asked about other software issues and immediate ways to investigate unstable readings. Finally, I asked whether the physical wire connections could be responsible. These follow-up questions helped move the discussion from a general problem with the picture toward specific things we can check.</p>
+<p>AI reviewed the available code and identified possible contributors: an approximate distance-conversion formula, averaging readings without measuring their variation in that version, background points being included, and position calculations based on commanded motor steps rather than measured movement. Those are findings about the reviewed code and possible explanations, not confirmed causes of our scan problem. The newer unstable-reading warning also means we should identify the exact software version before assuming all those details still apply.</p>
+<h3>What I learned about angles and visualization</h3>
+<p>The tilt angle means how far the sensor itself points up or down compared with level. It is not simply the angle of the motor shaft. The reviewed visualization uses a default 30-degree tilt span and assumes equal motor steps produce equal changes in sensor angle. If the screw mechanism moves differently, the software can place a correct distance reading at the wrong height.</p>
+<p>One way to investigate is to measure the sensor direction at the start, middle, and end of its travel, then add more measurements if the motion is uneven. Those measurements could support a calibration table that the software uses automatically afterward. Counting motor steps alone cannot confirm the physical angle or detect a stalled motor. I also learned that the point colors in the reviewed software rescale with the displayed distances, so color alone is not a fixed measurement for comparing different scans.</p>
+<h3>Our next troubleshooting tests</h3>
+<ol>
+<li><strong>Establish a stationary baseline.</strong> Secure the scanner, aim at the middle of a flat box face away from edges or shiny tape, and record 10 readings at a measured distance of about 20–30 cm. Save the values and the exact warning, including the software version.</li>
+<li><strong>Check the physical connections.</strong> Disconnect USB and motor power before inspecting the sensor plug, power, ground, signal wire, and breadboard connections. Replace one loose or damaged jumper at a time, leave enough cable slack for movement, and repeat the same baseline test.</li>
+<li><strong>Compare stationary and moving tests.</strong> If stationary readings are consistent but scanning readings are not, investigate vibration and wires pulling on the assembly. With my teammates, test a longer settling delay, such as 500 milliseconds instead of the reviewed code’s 150 milliseconds, and record whether it helps.</li>
+<li><strong>Calibrate and preserve evidence.</strong> Measure the actual tilt span and compare a scan of a flat face before and after correcting the setting. Export the scan CSV and save screenshots so we can compare distances and row patterns rather than judging only the overall appearance.</li>
+</ol>
+<h3>My reflection and direction</h3>
+<p>The bottle scan made me question whether producing points was enough to count as a successful scan. I want the visualization to correspond to the object in front of it. My questions have helped me understand that the result depends on several connected parts: reliable sensor readings, secure wiring, consistent movement, and accurate calculations.</p>
+<p>My next priority is to find one repeatable test and change one variable at a time. If a wire replacement or timing change helps, I want to record the before-and-after readings so we can explain why we kept that change. Improving scanning range and keeping the device upright are still goals, but first we need to understand the reliability of the measurements we already collect.</p>
+<div class="note">I used AI to review the available code, explain unfamiliar concepts, suggest tests, and help organize this update. I supplied the scan photo, described the observations, clarified that our current target is a box, and guided the follow-up questions. The tests above are next steps; this entry does not claim they have already been completed.</div>
+</section>
 <footer><p>Leo Fan · Innovator Journal</p><a href="index.html">← Back to my journal</a></footer></main></body></html>
+
